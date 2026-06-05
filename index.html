@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2748">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Uber Control">
+<link rel="manifest" href="manifest.json">
+<title>Uber Control</title>
+<style>
+:root {
+  --bg:#eef3f6;
+  --surface:#ffffff;
+  --surface2:#f7fafb;
+  --ink:#0d1117;
+  --muted:#6b7280;
+  --line:#e6eaee;
+  --line2:#d8dee5;
+  --dark:#101418;
+  --dark2:#1b232d;
+  --blue:#2575fc;
+  --cyan:#06b6d4;
+  --green:#b7ff2a;
+  --green2:#21d56b;
+  --red:#d92d20;
+  --amber:#dc6803;
+  --radius:22px;
+  --shadow:0 22px 55px rgba(15,23,42,.08);
+  --shadow2:0 10px 26px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% -8%,rgba(183,255,42,.35),transparent 26%),
+    radial-gradient(circle at 92% 2%,rgba(37,117,252,.15),transparent 30%),
+    linear-gradient(145deg,#f8fafc 0%,var(--bg) 52%,#dde6ec 100%);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,textarea{font:inherit}
+.app{width:min(1220px,100%);margin:auto;padding:28px 20px 42px}
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,249,251,.92)),
+    linear-gradient(120deg,rgba(183,255,42,.28),rgba(37,117,252,.12));
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:30px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+}
+.hero:after{content:"";position:absolute;inset:auto 18px 0;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--green),#54e0ff,#2575fc)}
+.heroTop{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brandBlock{display:flex;align-items:center;gap:14px;min-width:0}
+.brandMark{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--dark),#263241);color:var(--green);font-weight:950;box-shadow:0 12px 28px rgba(16,20,24,.18)}
+.eyebrow{margin:0 0 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#64748b;font-weight:850}
+h1{margin:0;max-width:760px;font-size:clamp(1.55rem,3vw,2.45rem);line-height:1.04;letter-spacing:0;font-weight:900}
+.heroText{margin:6px 0 0;max-width:650px;color:#667085;line-height:1.45;font-size:.95rem}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;min-height:44px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(16,24,40,.10)}
+.btn.primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#101418}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.soft{background:#f7fafb;color:#344054;border:1px solid #dde3ea}
+.btn.light{background:#101418;color:white;border:1px solid rgba(16,20,24,.08)}
+.btn.danger{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+.hidden{display:none!important}
+.tabs{
+  display:flex;gap:7px;overflow:auto;padding:7px;border-radius:999px;
+  background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.8);
+  box-shadow:var(--shadow2);backdrop-filter:blur(14px);
+  position:sticky;top:10px;z-index:5;margin-bottom:18px;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:#4b5563;border-radius:999px;padding:11px 18px;font-weight:850;cursor:pointer;white-space:nowrap;min-height:42px}
+.tab.active{background:var(--dark);color:white;box-shadow:0 8px 18px rgba(16,20,24,.14)}
+.layout{display:grid;grid-template-columns:minmax(320px,370px) 1fr;gap:18px;align-items:start}
+.layout>section{min-width:0}
+aside.card{position:sticky;top:86px}
+.panel{display:none}.panel.active{display:block}
+.card{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.78);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.card h2{margin:0;font-size:1.2rem;letter-spacing:0;line-height:1.2}
+.card p{line-height:1.55}.muted,small{color:var(--muted)}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+label{display:grid;gap:8px;color:#475467;font-size:.82rem;font-weight:800}
+input,textarea{width:100%;border:1px solid var(--line2);background:rgba(255,255,255,.9);color:var(--ink);border-radius:14px;padding:12px 13px;outline:none;min-height:46px}
+textarea{resize:vertical}
+input:focus,textarea:focus{border-color:#9ee81f;box-shadow:0 0 0 4px rgba(183,255,42,.24)}
+.full{grid-column:1/-1}
+.liveBox{margin-top:18px;border:0;background:linear-gradient(135deg,#101418,#22303c);border-radius:18px;padding:15px;display:grid;gap:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.liveRow{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#526274}
+.liveRow span{color:#cbd5e1}
+.liveRow strong{color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.toolbar{display:flex;gap:12px;align-items:end;justify-content:flex-start;flex-wrap:wrap}
+.toolbar label{min-width:190px}
+.dashboardFilter{margin-bottom:16px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{position:relative;overflow:hidden;min-height:138px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi .kpiIcon{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f4f8fb,#ffffff);box-shadow:inset 0 0 0 1px rgba(16,24,40,.05)}
+.kpi .kpiIcon svg{display:block;width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kpi:nth-child(1) .kpiIcon{background:linear-gradient(135deg,var(--green),#eaff8f)}
+.kpi:nth-child(2) .kpiIcon{background:linear-gradient(135deg,#dbeafe,#93c5fd)}
+.kpi:nth-child(3) .kpiIcon{background:linear-gradient(135deg,#ffedd5,#fed7aa)}
+.kpi:nth-child(5) .kpiIcon{background:linear-gradient(135deg,#ccfbf1,#67e8f9)}
+.kpi:nth-child(6) .kpiIcon{background:linear-gradient(135deg,#ede9fe,#c4b5fd)}
+.kpi:nth-child(7) .kpiIcon{background:linear-gradient(135deg,#dcfce7,#86efac)}
+.kpi:nth-child(8) .kpiIcon{background:linear-gradient(135deg,#fce7f3,#f9a8d4)}
+.kpi span{display:block;color:#667085;font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+.kpi strong{display:block;margin:8px 0 6px;font-size:clamp(1.45rem,2.4vw,2rem);letter-spacing:0;line-height:1.08;overflow-wrap:anywhere}
+.kpi.feature{background:radial-gradient(circle at 100% 0%,rgba(183,255,42,.28),transparent 34%),linear-gradient(135deg,var(--dark),#173929);color:white;border-color:rgba(255,255,255,.08)}
+.kpi.feature .kpiIcon{background:linear-gradient(135deg,var(--green),var(--green2));box-shadow:0 10px 24px rgba(33,213,107,.24)}
+.kpi.feature span,.kpi.feature small{color:#d9f99d}
+.grid2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.chartBox{height:270px}
+canvas{width:100%;height:100%;border-radius:18px;background:linear-gradient(180deg,#ffffff,#f8fafc)}
+.diagnostics{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.diagnostics li{border:1px solid rgba(255,255,255,.75);background:#f8fafc;border-radius:16px;padding:13px 14px;color:#475467;line-height:1.45}
+.diagnostics li.ok{background:#f0fdf4;border-color:#bbf7d0}
+.diagnostics li.warn{background:#fffbeb;border-color:#fde68a}
+.diagnostics li.bad{background:#fef2f2;border-color:#fecaca}
+.tablewrap{overflow:auto;margin-top:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+table{width:100%;min-width:780px;border-collapse:collapse}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:#667085;background:#f9fafb;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.empty{text-align:center;color:var(--muted);padding:34px}
+.rowactions{display:flex;gap:8px}.mini{font-size:.75rem;padding:8px 10px!important;min-height:34px}
+.footer{text-align:center;color:#6b7c92;font-size:.84rem;margin:26px 0 0}
+@media(max-width:1040px){
+  .layout{grid-template-columns:1fr}
+  .layout>section{order:1}
+  .layout>aside{order:2}
+  aside.card{position:static}
+  .grid2{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .app{padding:12px 12px 30px}
+  .hero{border-radius:24px;padding:16px}
+  .heroTop{display:block}
+  .hero .actions{margin-top:18px}
+  .brandBlock{align-items:flex-start}
+  .brandMark{width:44px;height:44px;border-radius:15px}
+  h1{font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.05}
+  .heroText{font-size:.94rem;line-height:1.5}
+  .tabs{border-radius:18px;top:6px}
+  .tab{flex:1 0 auto;padding-inline:13px}
+  .formGrid,.kpis{grid-template-columns:1fr}
+  .toolbar,.actions{flex-direction:column;align-items:stretch}
+  .toolbar label{min-width:0}
+  .btn{width:100%;text-align:center}
+  .card{padding:18px;border-radius:16px}
+  .head{display:block}
+  .head small{display:block;margin-top:6px}
+  .chartBox{height:230px}
+  table{min-width:720px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div class="heroTop">
+    <div class="brandBlock">
+      <div class="brandMark">UC</div>
+      <div>
+        <p class="eyebrow">Control financiero para Uber</p>
+        <h1>Uber Control</h1>
+        <p class="heroText">Registro diario de ingresos, gastos, combustible, viajes y kilometraje.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="installBtn" class="btn light hidden">Instalar app</button>
+      <button id="exportCsvTop" class="btn primary">Exportar CSV</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="dashboard">Dashboard</button>
+  <button class="tab" data-tab="historial">Historial</button>
+  <button class="tab" data-tab="mantenimiento">Mantenimiento</button>
+  <button class="tab" data-tab="ajustes">Ajustes</button>
+</nav>
+
+<main class="layout">
+  <aside class="card">
+    <h2>Nuevo registro</h2>
+    <p class="muted">Completa los datos al terminar tu jornada.</p>
+    <form id="entryForm">
+      <input type="hidden" id="entryId">
+      <div class="formGrid">
+        <label>Fecha<input id="date" type="date" required></label>
+        <label>Ingresos RD$<input id="income" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+        <label>Combustible RD$<input id="fuel" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+        <label>Otros gastos RD$<input id="expenses" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+        <label>Tipo de gasto<input id="expenseType" placeholder="Merienda, lavado, mantenimiento"></label>
+        <label>Viajes<input id="trips" type="number" inputmode="numeric" min="0" step="1"></label>
+        <label>KM inicio<input id="kmStart" type="number" inputmode="decimal" min="0" step="0.1"></label>
+        <label>KM final<input id="kmEnd" type="number" inputmode="decimal" min="0" step="0.1"></label>
+        <label class="full">Notas<textarea id="notes" rows="3" placeholder="Ej.: lluvia, tapón, día flojo, mantenimiento..."></textarea></label>
+      </div>
+      <div class="liveBox">
+        <div class="liveRow"><span>Total KM:</span><strong id="liveKm">0</strong></div>
+        <div class="liveRow"><span>Precio/KM:</span><strong id="livePerKm">RD$0.00</strong></div>
+        <div class="liveRow"><span>Ganancia neta:</span><strong id="liveNet">RD$0.00</strong></div>
+      </div>
+      <div class="actions">
+        <button class="btn dark" type="submit">Guardar registro</button>
+        <button class="btn soft" type="button" id="resetForm">Limpiar</button>
+      </div>
+    </form>
+  </aside>
+
+  <section>
+    <div id="dashboard" class="panel active">
+      <div class="card dashboardFilter">
+        <div class="toolbar">
+          <label>Mes<input type="month" id="monthFilter"></label>
+          <button id="showAll" class="btn soft">Ver todo</button>
+          <button id="reloadModel" class="btn soft">Restaurar datos del Excel</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Ingresos</span><strong id="grossIncome">RD$0</strong><small>Total generado.</small></article>
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"/><path d="M7 7h4"/><path d="M15 11h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2"/><path d="M19 13v-2l-2-2"/></svg></span><span>Combustible</span><strong id="fuelCost">RD$0</strong><small id="fuelPercent">0% de ingresos.</small></article>
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></svg></span><span>Otros gastos</span><strong id="otherExpenses">RD$0</strong><small>Sin combustible.</small></article>
+        <article class="card kpi feature"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span>Ganancia neta</span><strong id="netProfit">RD$0</strong><small>Después de gastos.</small></article>
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19a8 8 0 1 1 14 0"/><path d="M12 13l4-4"/><path d="M8 17h8"/><path d="M7 13h1"/><path d="M16 13h1"/><path d="M12 9v1"/></svg></span><span>KM recorridos</span><strong id="totalKm">0</strong><small>Total del período.</small></article>
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-7"/></svg></span><span>Promedio/KM</span><strong id="profitKm">RD$0</strong><small>Ingreso bruto por km.</small></article>
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.5-5.5A3 3 0 0 0 14.6 9H9.4a3 3 0 0 0-2.9 2.5L5 17Z"/><path d="M7 17v2"/><path d="M17 17v2"/><path d="M8 13h8"/><path d="M9 6h6"/></svg></span><span>Viajes</span><strong id="totalTrips">0</strong><small>Total realizados.</small></article>
+        <article class="card kpi"><span class="kpiIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path d="M4 21h16"/><path d="M16 9h4v4"/></svg></span><span>Ganancia/viaje</span><strong id="profitTrip">RD$0</strong><small>Promedio neto.</small></article>
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <div class="head"><h2>Tendencia del mes</h2><small>Ganancia neta por día</small></div>
+          <div class="chartBox"><canvas id="profitChart"></canvas></div>
+        </article>
+        <article class="card">
+          <div class="head"><h2>Diagnóstico rápido</h2><small>Semáforo financiero</small></div>
+          <ul id="diagnostics" class="diagnostics"></ul>
+        </article>
+      </div>
+    </div>
+
+    <div id="historial" class="panel">
+      <div class="card">
+        <div class="head"><h2>Historial</h2><small>Datos guardados en este navegador.</small></div>
+        <div class="actions">
+          <button id="exportCsv" class="btn soft">Exportar CSV</button>
+          <button id="exportJson" class="btn soft">Exportar respaldo</button>
+          <label class="btn soft" style="position:relative;overflow:hidden">Importar respaldo<input id="importJson" type="file" accept="application/json" style="position:absolute;inset:0;opacity:0"></label>
+          <button id="clearData" class="btn danger">Limpiar datos</button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Ingresos</th><th>Comb.</th><th>Otros</th><th>KM</th><th>Viajes</th><th>Neto</th><th></th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="mantenimiento" class="panel">
+      <div class="grid2">
+        <form id="maintenanceForm" class="card">
+          <h2>Kia K5 / Mantenimiento</h2>
+          <p class="muted">Control preventivo por kilometraje. Más barato que escuchar “eso hay que bajarlo completo”.</p>
+          <div class="formGrid">
+            <label>KM actual<input id="currentOdo" type="number" min="0" step="1"></label>
+            <label>Último aceite en KM<input id="lastOilKm" type="number" min="0" step="1"></label>
+            <label>Intervalo aceite KM<input id="oilInterval" type="number" min="1000" step="100"></label>
+            <label>Reserva por KM RD$<input id="reservePerKm" type="number" min="0" step="0.1"></label>
+          </div>
+          <div class="actions"><button class="btn dark" type="submit">Guardar mantenimiento</button></div>
+        </form>
+        <article class="card">
+          <h2>Estado</h2>
+          <p class="muted">Alertas rápidas según kilometraje.</p>
+          <ul id="maintenanceStatus" class="diagnostics"></ul>
+        </article>
+      </div>
+    </div>
+
+    <div id="ajustes" class="panel">
+      <div class="card">
+        <h2>Instalación en iPhone</h2>
+        <p class="muted">Abre la página en Safari → Compartir → Agregar a pantalla de inicio.</p>
+        <p class="muted">Los datos se guardan localmente en tu dispositivo. Exporta respaldo con frecuencia.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="footer">Uber Control · Datos iniciales importados de tu hoja de cálculo</p>
+</div>
+
+<script>
+const INITIAL_ENTRIES = [{"id": "excel-1", "date": "2026-06-03", "fuel": 1881, "income": 1724, "expenses": 4767, "expenseType": "Merienda y otros", "trips": 8, "kmStart": 7562, "kmEnd": 7438, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-2", "date": "2026-06-02", "fuel": 0, "income": 2174, "expenses": 580, "expenseType": "Lavado y merienda", "trips": 8, "kmStart": 7691, "kmEnd": 7562, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-3", "date": "2026-06-01", "fuel": 1800, "income": 3292, "expenses": 100, "expenseType": "Merienda", "trips": 11, "kmStart": 7838, "kmEnd": 7691, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-4", "date": "2026-05-31", "fuel": 0, "income": 3448, "expenses": 0, "expenseType": "", "trips": 12, "kmStart": 7977, "kmEnd": 7838, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-5", "date": "2026-05-30", "fuel": 1000, "income": 2281, "expenses": 4200, "expenseType": "Merienda y frenos", "trips": 9, "kmStart": 8107, "kmEnd": 7977, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-6", "date": "2026-05-29", "fuel": 0, "income": 4269, "expenses": 150, "expenseType": "Merienda", "trips": 15, "kmStart": 8251, "kmEnd": 8107, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-7", "date": "2026-05-28", "fuel": 1898.85, "income": 2752.49, "expenses": 1576.86, "expenseType": "Merienda / internet", "trips": 12, "kmStart": 8377, "kmEnd": 8251, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-8", "date": "2026-05-27", "fuel": 0, "income": 2265.58, "expenses": 200, "expenseType": "Merienda", "trips": 8, "kmStart": 8456, "kmEnd": 8377, "notes": "Importado desde hoja Combustible km.xlsx"}, {"id": "excel-9", "date": "2026-05-26", "fuel": 960.4, "income": 821.62, "expenses": 6579, "expenseType": "Merienda / Mantenimiento", "trips": 4, "kmStart": 8500, "kmEnd": 8460, "notes": "Importado desde hoja Combustible km.xlsx"}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STORE='uberControl.iosClean.entries.v1', SETTINGS='uberControl.iosClean.settings.v1';
+let entries=JSON.parse(localStorage.getItem(STORE)||'null') || INITIAL_ENTRIES;
+let settings=JSON.parse(localStorage.getItem(SETTINGS)||'{"oilInterval":8500,"reservePerKm":0}');
+let showAll=false;
+const money=n=>new Intl.NumberFormat('es-DO',{style:'currency',currency:'DOP',maximumFractionDigits:2}).format(Number(n||0));
+const num=id=>Number($(id).value||0);
+const today=()=>new Date().toISOString().slice(0,10);
+const monthNow=()=>new Date().toISOString().slice(0,7);
+const save=()=>localStorage.setItem(STORE,JSON.stringify(entries));
+const saveSettings=()=>localStorage.setItem(SETTINGS,JSON.stringify(settings));
+save();
+
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').classList.remove('hidden')});
+$('#installBtn').onclick=()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}};
+
+$$('.tab').forEach(btn=>btn.onclick=()=>{$$('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$('#'+btn.dataset.tab).classList.add('active');render()});
+
+function calc(e){
+  const km=Math.abs(Number(e.kmEnd||0)-Number(e.kmStart||0));
+  const reserve=km*Number(settings.reservePerKm||0);
+  const net=Number(e.income||0)-Number(e.fuel||0)-Number(e.expenses||0)-reserve;
+  return {km,reserve,net,brutoKm:km?Number(e.income||0)/km:0,netTrip:e.trips?net/Number(e.trips):0};
+}
+function filtered(){
+  const m=$('#monthFilter').value||monthNow();
+  const list=showAll?entries:entries.filter(e=>(e.date||'').startsWith(m));
+  return list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+}
+function totals(list){
+  return list.reduce((a,e)=>{const c=calc(e);a.income+=+e.income||0;a.fuel+=+e.fuel||0;a.expenses+=+e.expenses||0;a.reserve+=c.reserve;a.net+=c.net;a.km+=c.km;a.trips+=+e.trips||0;return a},{income:0,fuel:0,expenses:0,reserve:0,net:0,km:0,trips:0});
+}
+function render(){
+  $('#date').value||=today(); $('#monthFilter').value||=monthNow();
+  Object.entries(settings).forEach(([k,v])=>{const el=$('#'+k); if(el) el.value=v??''});
+  const list=filtered(),t=totals(list);
+  $('#grossIncome').textContent=money(t.income);
+  $('#fuelCost').textContent=money(t.fuel);
+  $('#otherExpenses').textContent=money(t.expenses+t.reserve);
+  $('#netProfit').textContent=money(t.net);
+  $('#totalKm').textContent=(t.km||0).toLocaleString('es-DO',{maximumFractionDigits:1});
+  $('#profitKm').textContent=money(t.km?t.income/t.km:0);
+  $('#totalTrips').textContent=t.trips.toLocaleString('es-DO');
+  $('#profitTrip').textContent=money(t.trips?t.net/t.trips:0);
+  $('#fuelPercent').textContent=`${t.income?((t.fuel/t.income)*100).toFixed(1):0}% de ingresos.`;
+  drawChart(list); diagnostics(t,list); renderHistory(); maintenance(); live();
+}
+function live(){
+  const e={income:num('#income'),fuel:num('#fuel'),expenses:num('#expenses'),trips:num('#trips'),kmStart:num('#kmStart'),kmEnd:num('#kmEnd')};
+  const c=calc(e);
+  $('#liveKm').textContent=c.km.toLocaleString('es-DO',{maximumFractionDigits:1});
+  $('#livePerKm').textContent=money(c.brutoKm);
+  $('#liveNet').textContent=money(c.net);
+}
+['#income','#fuel','#expenses','#trips','#kmStart','#kmEnd'].forEach(id=>$(id).addEventListener('input',live));
+$('#entryForm').onsubmit=e=>{
+  e.preventDefault();
+  const id=$('#entryId').value||crypto.randomUUID();
+  const entry={id,date:$('#date').value,income:num('#income'),fuel:num('#fuel'),expenses:num('#expenses'),expenseType:$('#expenseType').value.trim(),trips:num('#trips'),kmStart:num('#kmStart'),kmEnd:num('#kmEnd'),notes:$('#notes').value.trim()};
+  entries=entries.filter(x=>x.id!==id).concat(entry).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  save(); resetForm(); render(); alert('Registro guardado.');
+};
+function resetForm(){$('#entryForm').reset();$('#entryId').value='';$('#date').value=today();$('#fuel').value=0;$('#expenses').value=0;live()}
+$('#resetForm').onclick=resetForm;
+window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(!e)return;Object.entries(e).forEach(([k,v])=>{const el=$('#'+k);if(el)el.value=v});$('#entryId').value=id;window.scrollTo({top:0,behavior:'smooth'});live()};
+window.deleteEntry=id=>{if(confirm('¿Borrar este registro?')){entries=entries.filter(e=>e.id!==id);save();render()}};
+function renderHistory(){
+  const body=$('#historyBody'),list=filtered().slice().reverse();
+  if(!list.length){body.innerHTML='<tr><td colspan="8" class="empty">Aún no hay registros.</td></tr>';return}
+  body.innerHTML=list.map(e=>{const c=calc(e);return `<tr><td>${e.date}</td><td>${money(e.income)}</td><td>${money(e.fuel)}</td><td>${money((+e.expenses||0)+c.reserve)}<br><small>${e.expenseType||''}</small></td><td>${c.km.toFixed(1)}</td><td>${e.trips||0}</td><td>${money(c.net)}</td><td><div class="rowactions"><button class="btn soft mini" onclick="editEntry('${e.id}')">Editar</button><button class="btn danger mini" onclick="deleteEntry('${e.id}')">Borrar</button></div></td></tr>`}).join('');
+}
+function diagnostics(t,list){
+  const fuelPct=t.income?t.fuel/t.income:0, expensePct=t.income?(t.fuel+t.expenses+t.reserve)/t.income:0;
+  let cls=expensePct<.45?'ok':expensePct<.65?'warn':'bad';
+  let text=expensePct<.45?'Buen margen operativo.':'Tus gastos están altos frente a tus ingresos.';
+  if(t.net<0) text='Hay pérdida neta. Separa gastos extraordinarios de operación diaria para leer mejor la rentabilidad real.';
+  $('#diagnostics').innerHTML=[
+    `<li class="${cls}">Tus gastos consumen ${(expensePct*100||0).toFixed(1)}% de los ingresos registrados. ${text}</li>`,
+    `<li class="${fuelPct<=.30?'ok':fuelPct<=.40?'warn':'bad'}">Combustible: ${(fuelPct*100||0).toFixed(1)}% de ingresos. Meta saludable: cerca de 30% o menos.</li>`,
+    `<li class="${t.km?'ok':'warn'}">Kilometraje registrado: ${t.km.toFixed(1)} km. Este dato es clave para saber si Uber conviene de verdad.</li>`,
+    `<li class="${list.length>=8?'ok':'warn'}">Registros visibles: ${list.length}. La constancia vence al cálculo “a ojo”.</li>`
+  ].join('');
+}
+function drawChart(list){
+  const c=$('#profitChart'),ctx=c.getContext('2d'),ratio=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+  c.width=w*ratio;c.height=h*ratio;ctx.scale(ratio,ratio);ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='rgba(100,116,139,.20)';ctx.lineWidth=1;
+  for(let i=0;i<5;i++){let y=28+i*(h-56)/4;ctx.beginPath();ctx.moveTo(16,y);ctx.lineTo(w-16,y);ctx.stroke()}
+  const values=list.map(e=>calc(e).net);
+  if(!values.length){ctx.fillStyle='#64748B';ctx.font='15px system-ui';ctx.fillText('Sin datos para graficar',24,h/2);return}
+  const min=Math.min(0,...values),max=Math.max(1,...values),pad=26,x=i=>pad+i*(w-pad*2)/Math.max(1,values.length-1),y=v=>h-pad-((v-min)/(max-min||1))*(h-pad*2);
+  const grad=ctx.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#2563EB');grad.addColorStop(1,'#0EA5E9');
+  ctx.strokeStyle=grad;ctx.lineWidth=4;ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.stroke();
+  ctx.fillStyle='#0f2748';values.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),4,0,Math.PI*2);ctx.fill()});
+}
+$('#monthFilter').addEventListener('change',()=>{showAll=false;render()});
+$('#showAll').onclick=()=>{showAll=!showAll;$('#showAll').textContent=showAll?'Ver mes':'Ver todo';render()};
+$('#reloadModel').onclick=()=>{if(confirm('¿Restaurar los datos originales del Excel? Esto reemplaza los datos actuales.')){entries=INITIAL_ENTRIES;save();render()}};
+function toCsv(rows){const headers=['fecha','ingresos','combustible','otros_gastos','tipo_gasto','viajes','km_inicio','km_final','notas'];return[headers.join(','),...rows.map(e=>[e.date,e.income,e.fuel,e.expenses,e.expenseType,e.trips,e.kmStart,e.kmEnd,e.notes].map(v=>JSON.stringify(v??'')).join(','))].join('\n')}
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('#exportCsv').onclick=$('#exportCsvTop').onclick=()=>download('uber-control.csv',toCsv(entries),'text/csv');
+$('#exportJson').onclick=()=>download('uber-control-respaldo.json',JSON.stringify({entries,settings},null,2),'application/json');
+$('#importJson').onchange=async e=>{const file=e.target.files[0];if(!file)return;const data=JSON.parse(await file.text());entries=data.entries||[];settings=data.settings||settings;save();saveSettings();render();alert('Respaldo importado.')};
+$('#clearData').onclick=()=>{if(confirm('Esto borrará todos los datos de este navegador.')){entries=[];save();render()}};
+$('#maintenanceForm').onsubmit=e=>{e.preventDefault();['currentOdo','lastOilKm','oilInterval','reservePerKm'].forEach(k=>settings[k]=Number($('#'+k).value||0));saveSettings();render();alert('Mantenimiento guardado.')};
+function maintenance(){
+  const current=Number(settings.currentOdo||0),last=Number(settings.lastOilKm||0),interval=Number(settings.oilInterval||8500),used=current-last,remaining=interval-used;
+  let items=[];
+  if(!current||!last)items.push('<li class="warn">Registra el KM actual y el último cambio de aceite para activar alertas.</li>');
+  else if(remaining<=0)items.push(`<li class="bad">Cambio de aceite vencido por ${Math.abs(remaining).toFixed(0)} km.</li>`);
+  else if(remaining<=800)items.push(`<li class="warn">Faltan ${remaining.toFixed(0)} km para el cambio de aceite.</li>`);
+  else items.push(`<li class="ok">Aceite dentro de rango. Faltan ${remaining.toFixed(0)} km.</li>`);
+  items.push(`<li class="ok">Reserva configurada: ${money(Number(settings.reservePerKm||0))} por km recorrido.</li>`);
+  $('#maintenanceStatus').innerHTML=items.join('');
+}
+render();
+</script>
+</body>
+</html>
